@@ -3,6 +3,8 @@
 Directive that places exercise submission forms.
 '''
 import os.path
+from typing import List
+
 from docutils.parsers.rst import directives
 from docutils import nodes
 from sphinx.errors import SphinxError
@@ -46,7 +48,7 @@ class SubmitForm(ConfigurableExercise):
         'grading-mode': directives.unchanged,
     })
 
-    def run(self):
+    def run(self) -> List[nodes.Node]:
         key, difficulty, points = self.extract_exercise_arguments()
 
         env = self.state.document.settings.env
@@ -119,7 +121,6 @@ class SubmitForm(ConfigurableExercise):
                 'minimum_match_tokens': self.options.get("radar_minimum_match_tokens"),
             }
 
-        category = 'submit'
         data.update({
             'key': name,
             'category': 'submit',
@@ -183,7 +184,7 @@ class SubmitForm(ConfigurableExercise):
         if 'grading-mode' in self.options:
             data['grading_mode'] = self.options['grading-mode']
 
-        self.apply_override(data, category)
+        self.apply_override(data, self.options.get('category'))
         self.set_url(data, name)
 
         if "lti" in data:
