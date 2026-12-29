@@ -761,7 +761,10 @@ It accepts the following options:
 * `points-to-pass`: points to pass (default zero)
 * `class`: CSS class(es)
 * `title`: exercise title
-* `category`: exercise category (default "submit")
+* `category`: exercise category (default "submit"). This selects the entry in
+  `override` in `conf.py`. Older versions always used `override['submit']`.
+  When upgrading, copy any settings you still need to the entries for your
+  custom categories.
 * `status`: exercise status (default "unlisted"). See available [statuses](#list-of-exercise-statuses).
 * `ajax`: If set, the A+ chapter does not attach any JavaScript event listeners
   to the exercise and the exercise JS may control the submission itself.
